@@ -1,0 +1,30 @@
+<table class="table bg-primary text-white">
+    <thead>
+        <tr>
+        <th scope="col">#</th>
+        <th scope="col">FullName</th>
+        <th>Gender</th>
+        <th>Department</th>
+        <th>Contact</th>
+        <th>Permanent</th>  
+        <th>Action</th>
+    </tr>
+       </thead>
+       <tbody>
+    
+        @for (emp of employeeList; track $index) {
+        <tr>
+            <th scope="row">{{$index +1}}</th>
+            <td>{{emp.fullName}}</td>
+            <td>{{emp.gender}}</td>
+            <td>{{emp.department}}</td>
+            <td>{{emp.contact}}</td>
+            <td>{{emp.permanent}}</td>
+            <td>
+                <i class="bi bi-pencil-square" (click)="onEdit(emp)"></i>
+                <i class="bi bi-shield-x ms-2 me-2" (click)="onDelete(emp.id)"></i>
+            </td>
+        </tr>
+        }
+       </tbody>
+</table>

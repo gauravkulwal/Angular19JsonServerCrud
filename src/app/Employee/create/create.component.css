@@ -1,0 +1,7 @@
+form > *{
+    margin-top: 20px;
+}
+.btn:hover{
+    background-color: darkblue;
+    color: white;
+}

@@ -1,0 +1,67 @@
+<div class="container">
+    <div class="card bg-primary text-white">
+        <div class="card-header">
+            <h5 class="text-center">Add Employee</h5>
+
+
+        </div>
+        <form action="" class="ps-2 pe-2 pb-2" (ngSubmit)="employeeFormSubmit()" [formGroup]="empService.empform">
+            <div class="form-group">
+                <label for="">FullName</label>
+                <input type="text" [ngClass]="{'is-invalid':f['fullName'].touched && f['fullName'].invalid}"
+                    class="form-control" formControlName="fullName" placeholder="Enter Full Name">
+            </div>
+            @if( f['fullName'].invalid && f['fullName'].touched){
+            <small>FullName is mandatory ..</small>
+            }
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="form-check form-check-inline ps-0 ms-0">
+
+                        <label class="form-check-label" for="inlineRadio1">Gender:</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" formControlName="gender" name="gender"
+                            value="Male">
+                        <label class="form-check-label" for="inlineRadio2">Male</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" formControlName="gender" name="gender"
+                            value="Female">
+                        <label class="form-check-label" for="inlineRadio3">Female</label>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" formControlName="permanent" name="isPermanent">
+                        <label class="form-check-label" for="inlineRadio3">isPermanent?</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="">Contact</label>
+                <input type="text" [ngClass]="{'is-invalid':f['contact'].touched && f['contact'].errors}"
+                    class="form-control" formControlName="contact" placeholder="Enter Contact Number">
+
+                @if( f['contact'].errors && f['contact'].touched){
+                <small *ngIf="f['contact'].errors['required']">Contact is mandatory ..</small>
+                <small *ngIf="f['contact'].errors['minlength']">Contact should be 10 digits ..</small>
+                <small *ngIf="f['contact'].errors['maxlength']">Contact should be 10 digits ..</small>
+                }
+            </div>
+
+            <div class="">
+                <select name="" id="" class="form-select" formControlName="department">
+                    <option value="" selected>Select Department</option>
+                    @for (item of departments; track $index) {
+                    <option value="{{item}}">{{item}}</option>
+                    }
+                </select>
+
+            </div>
+            <div class="mb-2 text-center">
+                <button class="btn form-control text-white " type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>

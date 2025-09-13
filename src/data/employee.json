@@ -1,0 +1,20 @@
+{
+  "employee": [
+    {
+      "id": "1",
+      "fullName": "Era JAin",
+      "gender": "Female",
+      "contact": "1234567899",
+      "department": "Admin",
+      "permanent": true
+    },
+    {
+      "id": "2",
+      "fullName": "John Vich",
+      "gender": "Male",
+      "contact": "9875641231",
+      "department": "Finance",
+      "permanent": true
+    }
+  ]
+}
